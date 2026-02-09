@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Thank You - Vela</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+      background: #f0fdf4;
+      color: #064E3B;
+      overflow-x: hidden;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center; /* Vertical center */
+      align-items: center;    /* Horizontal center */
+      min-height: 100vh;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .tick {
+      font-size: 80px;
+      color: #10B981;
+      margin-bottom: 20px;
+    }
+
+    h1.pop {
+      font-size: 40px;
+      margin-bottom: 10px;
+      color: #0ea5e9;
+    }
+
+    p.slide-up {
+      font-size: 18px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .contact-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(16,185,129,0.2);
+      margin-bottom: 30px;
+      max-width: 400px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .contact-box h3 {
+      margin-top: 0;
+      color: #0ea5e9;
+      margin-bottom: 10px;
+    }
+
+    .btn.bounce {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #10B981;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn.bounce:hover {
+      background: #064E3B;
+      color: #10B981;
+    }
+
+    canvas#confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @media(max-width:500px){
+      h1.pop { font-size: 32px; }
+      .tick { font-size: 60px; }
+      .contact-box { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="section fade-in">
+  <div class="tick">✔</div>
+  <h1 class="pop">Thank You!</h1>
+  <p class="slide-up">
+    Your registration was successful.<br>
+    We will contact you very soon 😊
+  </p>
+
+  <div class="contact-box slide-up">
+    <h3>📞 Contact Us</h3>
+    <p><b>Phone:</b> +91 63830 36355</p>
+    <p><b>Email:</b> akshayabala1754@gmail.com</p>
+    <p><b>📍 Address:821,Jawaharlal Nehru Road, Sivakasi</b><br>
+      821, Jawaharlal Nehru Road,<br>
+      Tamil Nadu, India
+    </p>
+  </div>
+
+  <a href="index.html" class="btn bounce">Go to Home</a>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confettiCount = 150;
+  const confetti = [];
+
+  for (let i = 0; i < confettiCount; i++) {
+    confetti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * confettiCount,
+      color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+      tilt: Math.random() * 10 - 10
+    });
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.fillStyle = c.color;
+      ctx.fillRect(c.x, c.y, c.r, c.r);
+    });
+    updateConfetti();
+  }
+
+  function updateConfetti() {
+    confetti.forEach(c => {
+      c.y += Math.cos(c.d) + 3;
+      c.x += Math.sin(c.d);
+      if (c.y > canvas.height) {
+        c.y = -10;
+        c.x = Math.random() * canvas.width;
+      }
+    });
+  }
+
+  setInterval(drawConfetti, 20);
+
+  // stop after 5 seconds
+  setTimeout(() => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }, 5000);
+
+  // Resize canvas on window resize
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>

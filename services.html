@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Vela Website</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { font-family: Arial, sans-serif; background:#f0fdf4; color:#064E3B; padding:20px; }
+.container { max-width:500px; margin:50px auto; background:#fff; padding:30px; border-radius:12px; box-shadow:0 8px 15px rgba(16,185,129,0.2); }
+h2 { text-align:center; margin-bottom:20px; }
+input, select { width:100%; padding:10px; margin:10px 0; border-radius:8px; border:1px solid #ccc; }
+button { background:#10B981; color:#fff; padding:10px 20px; border:none; border-radius:25px; cursor:pointer; font-weight:600; transition:0.3s; }
+button:hover { background:#064E3B; color:#10B981; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Course Registration</h2>
+<form action="#" method="post">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+    
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+    
+    <label for="course">Select Course</label>
+    <select id="course" name="course" required>
+        <option value="">--Select Course--</option>
+        <option value="Full Stack Web Development">Full Stack Web Development</option>
+        <option value="Core Java Programming">Core Java Programming</option>
+        <option value="UI/UX Design">UI/UX Design</option>
+        <option value="SEO & Digital Marketing">SEO & Digital Marketing</option>
+    </select>
+    
+    <button type="submit">Register Now</button>
+</form>
+</div>
+
+</body>
+</html>

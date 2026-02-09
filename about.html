@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Vela Website</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== BUBBLE BACKGROUND ===== -->
+<div class="bubble-bg">
+  <span></span><span></span><span></span>
+  <span></span><span></span><span></span>
+  <span></span><span></span>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">Vela</div>
+  <ul class="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="course.html">Courses</a></li>
+    <li><a href="certificate.html">Certificate</a></li>
+    <li><a href="contact.html">Contact</a></li>
+     <li><a href="Blog.html">Blog</a></li>
+    <li><a href="register.html">Register</a></li>
+  </ul>
+</nav>
+
+<!-- ===== ABOUT CONTENT ===== -->
+<section class="about-container">
+
+  <div class="about-box animate-left">
+    <h2>About Us</h2>
+    <p>
+      Vela Website is a modern full-stack development platform delivering
+      clean, scalable, and user-friendly digital solutions.
+    </p>
+  </div>
+
+  <div class="about-box animate-right">
+    <h2>Our Vision</h2>
+    <p>
+      To empower businesses and learners with innovative technology
+      solutions that shape the future.
+    </p>
+  </div>
+
+  <div class="about-box animate-left">
+    <h2>Our Mission</h2>
+    <p>
+      We aim to deliver high-quality websites, applications, and learning
+      experiences with simplicity and performance.
+    </p>
+  </div>
+
+  <div class="about-box animate-right">
+    <h2>Core Values</h2>
+    <ul>
+      <li>🚀 Innovation</li>
+      <li>🤝 Integrity</li>
+      <li>🎯 Customer Focus</li>
+      <li>⭐ Quality</li>
+      <li>👥 Collaboration</li>
+    </ul>
+  </div>
+
+  <div class="about-box animate-left">
+    <h2>Meet Our Team</h2>
+    <p>
+      A passionate group of developers and designers focused on building
+      meaningful digital experiences.
+    </p>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Vela Website | All Rights Reserved
+</footer>
+
+<!-- ===== SCROLL ANIMATION JS ===== -->
+<script>
+const boxes = document.querySelectorAll('.animate-left, .animate-right');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{ threshold: 0.2 });
+
+boxes.forEach(box => observer.observe(box));
+</script>
+
+</body>
+</html>

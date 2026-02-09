@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | Vela Website</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== Blog Page Boxed Posts ===== */
+/* ===== Blog Page Boxed Posts ===== */
+.blog-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    padding:20px 40px;
+}
+
+/* Fade-in animation for blog cards */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.blog-card{
+    background:#f0fdf4;
+    border-left:5px solid #10B981;
+    border-radius:12px;
+    box-shadow:0 8px 15px rgba(16,185,129,0.2);
+    padding:20px;
+    transition:transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Add slight delay for each card for staggered effect */
+.blog-card:nth-child(1){ animation-delay: 0.1s; }
+.blog-card:nth-child(2){ animation-delay: 0.2s; }
+.blog-card:nth-child(3){ animation-delay: 0.3s; }
+.blog-card:nth-child(4){ animation-delay: 0.4s; }
+.blog-card:nth-child(5){ animation-delay: 0.5s; }
+.blog-card:nth-child(6){ animation-delay: 0.6s; }
+
+.blog-card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 15px 25px rgba(16,185,129,0.4);
+    border-left-color:#064E3B;
+}
+
+.blog-card h3{
+    color:#064E3B;
+    margin-bottom:8px;
+    font-size:1.4rem;
+}
+
+.blog-card p{
+    color:#064E3B;
+    line-height:1.6;
+    font-size:0.95rem;
+    margin-bottom:10px;
+}
+
+.blog-card .meta{
+    font-size:0.85rem;
+    color:#064E3B;
+    margin-bottom:12px;
+}
+
+.btn-blue{
+    display:inline-block;
+    background:#10B981;
+    color:#fff;
+    padding:8px 18px;
+    border-radius:25px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-blue:hover{
+    background:#064E3B;
+    color:#10B981;
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo">Vela Website</div>
+  <ul class="menu">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="course.html">Courses</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="certificate.html">Certificate</a></li>
+    <li><a href="Blog.html">Blog</a></li>
+    <li><a href="register.html">Register</a></li>
+    <li class="admin-link"><a href="admin.html">Admin</a></li>
+  </ul>
+</nav>
+
+
+<h2 class="section-title" style="text-align:center; margin-top:30px;">Latest Blog Posts</h2>
+
+<section class="blog-section">
+    <!-- Blog Post 1 -->
+    <div class="blog-card">
+        <h3>Top 5 Web Development Trends in 2026</h3>
+        <div class="meta">Jan 30, 2026 | by Akshaya Bala</div>
+        <p>Discover the latest frameworks, libraries, and tools shaping modern web development.
+           Learn how to stay ahead with React, Next.js, Node.js, and other trending technologies.</p>
+        
+    </div>
+
+    <!-- Blog Post 2 -->
+    <div class="blog-card">
+        <h3>How UI/UX Impacts Conversions</h3>
+        <div class="meta">Jan 25, 2026 | by Akshaya Bala</div>
+        <p>Learn why intuitive UI and engaging UX design increase user retention,
+           conversions, and overall business growth. Practical tips included.</p>
+        
+    </div>
+
+    <!-- Blog Post 3 -->
+    <div class="blog-card">
+        <h3>SEO Tips for Small Businesses</h3>
+        <div class="meta">Jan 20, 2026 | by Akshaya Bala</div>
+        <p>Boost your website visibility using effective SEO strategies tailored for small businesses.
+           Includes keyword research, on-page SEO, and link building tips.</p>
+        
+    </div>
+
+    <!-- Blog Post 4 -->
+    <div class="blog-card">
+        <h3>Top 10 Free Tools for Developers</h3>
+        <div class="meta">Jan 18, 2026 | by Akshaya Bala</div>
+        <p>Enhance your productivity with these essential free tools, including code editors,
+           project management apps, design tools, and online resources.</p>
+        
+    </div>
+
+    <!-- Blog Post 5 -->
+    <div class="blog-card">
+        <h3>Web Security Best Practices</h3>
+        <div class="meta">Jan 15, 2026 | by Akshaya Bala</div>
+        <p>Protect your websites from vulnerabilities and attacks with these practical security measures.
+           Covers HTTPS, input validation, authentication, and backups.</p>
+        
+    </div>
+
+    <!-- Blog Post 6 -->
+    <div class="blog-card">
+        <h3>Effective Social Media Strategies</h3>
+        <div class="meta">Jan 10, 2026 | by Akshaya Bala</div>
+        <p>Learn how to engage your audience, grow followers, and drive conversions using modern
+           social media marketing techniques.</p>
+        
+    </div>
+</section>
+
+<footer style="text-align:center; padding:20px; background:#064E3B; color:#fff; margin-top:30px;">
+    © 2026 Vela Website. All Rights Reserved.
+</footer>
+
+</body>
+</html>

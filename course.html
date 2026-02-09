@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses Vela Website</title>
+<style>
+body{
+  font-family:Arial,sans-serif;
+  background:#f0fdf4;
+  margin:0;
+  color:#064E3B;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  background:#064E3B;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:bold;
+}
+nav a:hover{color:#10B981}
+
+/* ===== COURSE GRID ===== */
+.section{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+  padding:40px;
+}
+
+/* ===== COURSE CARD ===== */
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  position:relative;
+  overflow:hidden;
+  opacity: 0; /* hidden initially for animation */
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.8s ease;
+}
+
+/* LEFT / RIGHT STAGGER */
+.card.from-left{ transform: translateX(-60px) scale(0.95); }
+.card.from-right{ transform: translateX(60px) scale(0.95); }
+
+/* SHOW ANIMATION */
+.card.show{
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1);
+}
+
+/* HOVER EFFECT */
+.card:hover{
+  transform: translateY(-10px) scale(1.03);
+  box-shadow:0 15px 30px rgba(16,185,129,0.4);
+}
+
+/* CARD CONTENT */
+.card h3{margin-top:0;}
+.card p{margin:6px 0;}
+
+/* COURSE IMAGE */
+.course-img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:15px;
+  transition:0.4s;
+}
+
+/* HOVER IMAGE ZOOM */
+.card:hover .course-img{
+  transform: scale(1.08);
+}
+.btn-details{
+  background: linear-gradient(135deg,#2563eb,#10B981);
+  color:white;
+  border:none;
+  padding:10px 22px;
+  border-radius:30px;
+  font-weight:700;
+  letter-spacing:0.5px;
+  box-shadow:0 8px 18px rgba(37,99,235,0.4);
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-details::after{
+  content:"➜";
+  margin-left:8px;
+  transition:0.3s;
+}
+
+.btn-details:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 15px 30px rgba(16,185,129,0.5);
+}
+
+.btn-details:hover::after{
+  margin-left:14px;
+}
+
+
+/* ===== POPUP ===== */
+.popup{
+  display:none;
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+.popup-content{
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  max-width:600px;
+  text-align:left;
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+  position:relative;
+}
+.close-btn{
+  position:absolute;
+  top:10px;right:15px;
+  font-size:24px;
+  cursor:pointer;
+  color:#064E3B;
+}
+.close-btn:hover{color:#10B981}
+
+/* LISTS */
+ul{margin:10px 0;padding-left:20px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div>Vela Website</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="course.html">Courses</a>
+    <a href="certificate.html">Certificate</a>
+    <a href="contact.html">Contact</a>
+    <a href="Blog.html">Blog</a>
+    <a href="register.html">Register</a>
+    <a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<section class="section" id="courses-section">
+  <!-- Course cards will be generated dynamically -->
+</section>
+
+<!-- DETAILS POPUP -->
+ <img id="popup-image" style="
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-bottom:15px;
+">
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <span class="close-btn" onclick="closeDetails()">&times;</span>
+    <h3 id="popup-title">Course Title</h3>
+    <p id="popup-desc">Full course description appears here.</p>
+    <p><b>Duration:</b> <span id="popup-duration"></span></p>
+    <p><b>Fee:</b> <span id="popup-fee"></span></p>
+    <p><b>Mode:</b> Online / Offline</p>
+    <p><b>Prerequisites:</b> Basic computer knowledge</p>
+    <p><b>Benefits:</b></p>
+    <ul id="popup-benefits"></ul>
+    <p><b>Syllabus Highlights:</b></p>
+    <ul id="popup-syllabus"></ul>
+  </div>
+</div>
+
+<script>
+// ===== ALL COURSES =====
+const courses = [
+  {id:"fullstack", title:"Full Stack Web Development", image:"fullstack.jpg.jpg", desc:"Build real-world web apps using HTML, CSS, JS, Node.js, MongoDB, React & deploy online.", duration:"3 Months", fee:"₹15,000", benefits:["Build real projects","Job-ready skills","Portfolio ready","Full-stack knowledge"], syllabus:["HTML & CSS","JavaScript & DOM","React Basics","Node.js & Express","MongoDB","Project Deployment"]},
+  {id:"java", title:"Core Java Programming", image:"java.jpg.jpg", desc:"Master Java OOP, Collections, JDBC, and prepare for coding interviews.", duration:"2 Months", fee:"₹8,000", benefits:["OOP mastery","Prepare for internships","Problem-solving skills","Practical coding"], syllabus:["Java Basics","OOP Concepts","Collections Framework","JDBC","Mini Projects"]},
+  {id:"uiux", title:"UI/UX Design", image:"uiux.jpg.jpg", desc:"Learn to create professional user interfaces and experiences using Figma & Adobe XD.", duration:"1.5 Months", fee:"₹6,000", benefits:["Portfolio-ready designs","Wireframing & prototyping","User-centered design"], syllabus:["Figma Basics","Wireframing","Prototyping","Adobe XD","Portfolio Project"]},
+  {id:"seo", title:"SEO & Digital Marketing", image:"seo-digital-marketing.jpg.jpg", desc:"Boost your business with SEO, content marketing, and social media strategies.", duration:"1 Month", fee:"₹5,000", benefits:["Improve traffic","Brand visibility","Campaign management","Analytics skills"], syllabus:["SEO Basics","Content Marketing","Social Media Marketing","Google Analytics","Campaigns"]},
+  {id:"python", title:"Python Programming", image:"python.jpg.jpg", desc:"Learn Python programming, data analysis, automation & mini projects.", duration:"2 Months", fee:"₹9,000", benefits:["Automation scripts","Data analysis basics","Problem solving","Mini projects"], syllabus:["Python Basics","Data Structures","Functions & Modules","File Handling","Mini Projects"]},
+  {id:"android", title:"Android App Development", image:"android-app-development.jpg.jpg", desc:"Develop Android apps using Java & Kotlin with hands-on projects.", duration:"3 Months", fee:"₹12,000", benefits:["Build mobile apps","Google Play deployment","Portfolio ready"], syllabus:["Java/Kotlin Basics","UI Components","Activities & Intents","Database Integration","App Deployment"]},
+  {id:"datascience", title:"Data Science with Python", image:"data-science.jpg.jpg", desc:"Analyze and visualize data using Python libraries like Pandas, NumPy, Matplotlib.", duration:"3 Months", fee:"₹14,000", benefits:["Data analysis","Visualization","Machine learning basics","Portfolio projects"], syllabus:["Python Basics","NumPy & Pandas","Data Visualization","Statistics","Mini ML Projects"]},
+  {id:"aws", title:"AWS Cloud Computing", image:"aws.jpg.jpg", desc:"Learn AWS services, cloud deployment, and server management.", duration:"1.5 Months", fee:"₹10,000", benefits:["Cloud skills","Deploy apps","Prepare for AWS certification"], syllabus:["AWS Basics","EC2 & S3","Lambda Functions","Cloud Security","Project Deployment"]},
+  {id:"csharp", title:"C# & .NET Development", image:"net.jpg.jpg", desc:"Build desktop and web applications using C# and .NET framework.", duration:"2 Months", fee:"₹9,000", benefits:["Desktop & Web Apps","OOP in C#","Database integration","Portfolio ready"], syllabus:["C# Basics","OOP in C#","ASP.NET Basics","Database Connectivity","Projects"]},
+  {id:"flutter", title:"Flutter App Development", image:"flutter.jpg.jpg", desc:"Create cross-platform mobile apps for Android & iOS using Flutter & Dart.", duration:"3 Months", fee:"₹13,000", benefits:["Cross-platform apps","Portfolio ready","Play Store & App Store deployment"], syllabus:["Dart Basics","Flutter Widgets","State Management","Firebase Integration","Project Deployment"]}
+];
+
+// ===== RENDER COURSES =====
+const section = document.getElementById("courses-section");
+courses.forEach((course,index)=>{
+  const div = document.createElement("div");
+  div.className = "card";
+  div.id = course.id;
+  div.classList.add(index%2===0 ? "from-left" : "from-right"); // left-right stagger
+  div.style.transitionDelay = `${index*0.1}s`;
+
+  div.innerHTML = `
+    <img src="${course.image}" class="course-img" alt="${course.title}">
+    <h3>${course.title}</h3>
+    <p>${course.desc}</p>
+    <p><b>Duration:</b> ${course.duration} | <b>Fee:</b> ${course.fee}</p>
+    <button class="btn btn-details" onclick="openDetails('${course.id}')">View Details</button>
+    <a href="register.html?course=${encodeURIComponent(course.title)}" class="btn btn-register">Register Now</a>
+  `;
+  section.appendChild(div);
+});
+
+// ===== POPUP LOGIC =====
+function openDetails(id){
+  const data = courses.find(c=>c.id===id);
+  document.getElementById("popup-image").src = data.image; 
+  document.getElementById("popup-title").innerText = data.title;
+  document.getElementById("popup-desc").innerText = data.desc;
+  document.getElementById("popup-duration").innerText = data.duration;
+  document.getElementById("popup-fee").innerText = data.fee;
+
+  const benefitsUl = document.getElementById("popup-benefits");
+  benefitsUl.innerHTML = "";
+  data.benefits.forEach(b=>{
+    const li=document.createElement("li");
+    li.textContent=b;
+    benefitsUl.appendChild(li);
+  });
+
+  const syllabusUl = document.getElementById("popup-syllabus");
+  syllabusUl.innerHTML = "";
+  data.syllabus.forEach(s=>{
+    const li=document.createElement("li");
+    li.textContent=s;
+    syllabusUl.appendChild(li);
+  });
+
+  document.getElementById("popup").style.display="flex";
+}
+function closeDetails(){document.getElementById("popup").style.display="none";}
+
+// ===== SCROLL ANIMATION =====
+const cards = document.querySelectorAll(".card");
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.2});
+cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

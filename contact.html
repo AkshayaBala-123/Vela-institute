@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Vela Website</title>
+<style>
+body{
+  font-family:Arial,sans-serif;
+  background:#f0fdf4;
+  margin:0;
+  color:#064E3B;
+}
+
+/* NAVBAR */
+nav{
+  background:#064E3B;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav a{color:white;text-decoration:none;margin-left:20px;font-weight:bold}
+nav a:hover{color:#10B981}
+
+/* FORM */
+.container{
+  max-width:600px;
+  margin:50px auto;
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(16,185,129,0.2);
+}
+.container h2{text-align:center;margin-bottom:20px}
+input, textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+textarea{resize:none;height:120px}
+button{
+  background:#10B981;
+  color:white;
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{
+  background:#064E3B;
+  color:#10B981;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  background:#064E3B;
+  color:white;
+  padding:20px;
+  margin-top:30px;
+}
+
+/* ===== SUCCESS POPUP ===== */
+#successPopup{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  background:#10B981;
+  color:white;
+  padding:25px 40px;
+  border-radius:12px;
+  font-size:18px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.3);
+  z-index:1000;
+  text-align:center;
+  animation:popupAnimation 0.5s ease;
+}
+@keyframes popupAnimation{
+  0% {transform:translate(-50%, -60%) scale(0.8); opacity:0;}
+  100% {transform:translate(-50%, -50%) scale(1); opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div>Vela Website</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="course.html">Courses</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="Blog.html">Blog</a>
+    <a href="register.html">Register</a>
+    <a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<!-- Contact Form -->
+<div class="container">
+  <h2>Contact Us</h2>
+  <form id="contactForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+    
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+    
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+    
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+<!-- Success Popup -->
+<div id="successPopup">✅ Message Sent Successfully!</div>
+
+<footer>
+  © 2026 Vela Website. All Rights Reserved.
+</footer>
+
+<!-- ===== EMAILJS SCRIPT ===== -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+(function(){
+  emailjs.init("i32qjUcrLXIkHIRhz"); // Your actual EmailJS User ID
+})();
+
+const form = document.getElementById('contactForm');
+const popup = document.getElementById('successPopup');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  emailjs.sendForm('service_b48xopv', 'template_eqm4iuk', this)
+  .then(() => {
+    // Show popup
+    popup.style.display = 'block';
+    
+    // Hide popup after 3 seconds
+    setTimeout(() => {
+      popup.style.display = 'none';
+    }, 3000);
+
+    form.reset();
+  }, (error) => {
+    alert("❌ Oops! Something went wrong. Please try again later.");
+    console.error(error);
+  });
+});
+</script>
+
+</body>
+</html>

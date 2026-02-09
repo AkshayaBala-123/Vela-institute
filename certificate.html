@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate Preview Vela Website</title>
+
+<style>
+body{
+  margin:0;
+  font-family:"Georgia", serif;
+  background:#f0fdf4;
+}
+
+/* ===== NAV ===== */
+nav{
+  background:#064E3B;
+  padding:15px 40px;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+/* ===== CERTIFICATE ===== */
+.certificate-container{
+  max-width:900px;
+  margin:40px auto;
+  background:#fff;
+  padding:40px;
+  border:8px solid #10B981;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+.certificate-container h1{
+  font-size:38px;
+  color:#064E3B;
+  margin-bottom:10px;
+}
+
+.certificate-container h2{
+  font-size:24px;
+  margin:20px 0;
+}
+
+.name{
+  font-size:30px;
+  font-weight:bold;
+  color:#10B981;
+  margin:20px 0;
+}
+
+.course{
+  font-size:22px;
+  color:#064E3B;
+}
+
+.footer{
+  display:flex;
+  justify-content:space-between;
+  margin-top:50px;
+}
+
+.sign{
+  text-align:center;
+}
+
+.sign hr{
+  width:200px;
+}
+
+.btns{
+  text-align:center;
+  margin-bottom:30px;
+}
+button{
+  background:#10B981;
+  color:#fff;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:hover{
+  background:#064E3B;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  
+  <div>Vela Website</div>
+  <a href="admin.html">Admin Dashboard</a>
+</nav>
+
+<div class="btns">
+  <button onclick="window.print()">Print / Download Certificate</button>
+</div>
+
+<div class="certificate-container">
+  <h1>CERTIFICATE OF COMPLETION</h1>
+
+  <p>This is to certify that</p>
+
+  <div class="name" id="user name">Name</div>
+
+  <p>has successfully completed the course</p>
+
+  <div class="course" id="courseName">FullStack Developer</div>
+
+  <p>with dedication and excellence</p>
+
+  <h2>Date: <span id="date"></span></h2>
+
+  <div class="footer">
+    <div class="sign">
+      <hr>
+      <p>Instructor</p>
+    </div>
+    <div class="sign">
+      <hr>
+      <p>Authorized Signature</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Auto fill from URL */
+const params = new URLSearchParams(window.location.search);
+document.getElementById("studentName").innerText =
+  params.get("name") || "Student Name";
+document.getElementById("courseName").innerText =
+  params.get("course") || "Course Name";
+
+document.getElementById("date").innerText =
+  new Date().toLocaleDateString();
+</script>
+
+</body>
+</html>
